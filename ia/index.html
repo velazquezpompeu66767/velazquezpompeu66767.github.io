@@ -1,201 +1,173 @@
 <!DOCTYPE html>
-<!--Aquest és un comentari html destinat a humans.Html significa Llenguatge de Marques de HiperText. HiperText
-significa que va més enlla del text, imatges, videos, enllaços, gifs, stickers, audios, etc...-->
-<html lang="ca"><!--La llengua utilitzada dins del codi és el Català, si fos Espanyol seria "es", Angles "en", Alemany"de" françés "fr"  -->
-<head><!-- Tots els HTML es divideixen en 2 parts "head" i "body". El head conte informació per la màquina iu el body conté informació per la persona -->
-  <meta charset="UTF-8"><!-- Meta vol dir metainformació es a dir informació sobre la informació, charset vol dir conjunt (set) de caracters
-  (char) i (UTF-8) és un format que permet que surtin lletras com la "ç" o la "ll"o els "acents" i un milió de caràcters i emoticones diferents. UTF significa unicode transformation
-  format de 8 bits-->
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!--  ÉS una metainformació que diu que tot el que tot el que veurem en aquesta pàgina s'adaptara al tamany del dispositiu perquè width és l'amplada
-  i device-width és la amplada del dispositiu.
-  Vol dir que es veura bé en un mòbil, tablet, PC, cinema, etc. Això es diu disseny adaptable o "responsive design" --> 
-  <title>Comparem la IA amb el Google Acadèmic</title>
-  <!-- Que "title" és el títol de la pestanya del navegador  --> 
+  <meta name="theme-color" content="#f5f7ff">
+  <title>Comparem la IA amb Google Acadèmic</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- La línia anterior fa que sigui posible crear un menú desplegable amb bootstrap i que les línies  --> 
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
-  <!-- Les pàgines web que començen amb "CDN" Content Delivey network són molt important en informàtica i en codi perquè fan possible
-  incloure en el nostre codi una biblioteca. En aquest cas la biblioteca es el tipus "CSS" (Cascade style Sheet" que significa fulls d'estils en Cascada.
-  Ho sabem perquè acaba en .CSS. CSS es un llenguatge de programació diferent a "html". Amb CSS podem canviar per exemples: tipus de lletra, marges, la mida de les lletres, colors, etc.
-  En canvi, amb "HTML" programem només l'esquelet o l'estructura bàsica que uneix tot. Per últim existeix el Javascrpt que permet el commportament interactiu i els  canvis. La suma de
-  "HTML" + "Javascript" + "CSS" Per exemple si nosalgres fossim una pàgina web seriem l'esquelet seria = HTML, després CSS seria lam nostra roba inclós la nostra carn i el Javascript ens
-  permetria respirar, moure, estudiar, etc. En una casa seria HTML= les bigues i les parets, l'estil seria les pintures de les parets, i el Javascript seria l'alarma, el timbre, els llums
-  o el rec autòmatic.--> 
   <style>
-     /* L'etiqueta de dalt significa que canviem de llenguatge i ara escrivim en CSS. Ara els comentaris es posen amb un "asterisc" i una barra iclinada, a diferència 
-    dels comentaris del HTML que és posava menor que  <!-- -->. Si porta asterisc barra es un comentarimultilineal i siporta només dos barres a l'inici
-    es un comentari d'una linia per javascript*/
-    /* L'estructura del CSS no té menor que ni major que. Sempre té l'estructura
-    etiqueta { 
-    propietat1: valor1;
-    propietat2: valor2
+    :root {
+      --accent: #6757d9;
+      --accent-2: #18a999;
+      --page: #f5f7ff;
+      --surface: rgba(255, 255, 255, .88);
+      --ink: #20233a;
+      --muted: #68708b;
+      --line: rgba(103, 87, 217, .15);
+      --shadow: 0 18px 55px rgba(45, 50, 100, .12);
     }
-    
-    Exemples:
-    En el codi HTML jo he escrit un titol<. <hi> Estudiem el plàtan </h1>
-    H1 és una etiqueta de HTML que permet fer titols fer més grans, h2 faria titols més petits fins h6 molt petit
-    En el codi CSS el que fem es modificar el HTML, si vull modificar el titol h1 he d'escriure:
-    h1¨{
-    color:pink;
-    font-size:33px;
-    font-family:sans-serif;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      color: var(--ink);
+      background: radial-gradient(ellipse at 8% 12%, rgba(24,169,153,.13), transparent 30rem),
+                  radial-gradient(ellipse at 92% 38%, rgba(103,87,217,.12), transparent 34rem), var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.75;
+      transition: background-color .3s ease, color .3s ease;
     }
-    Amb això hem aconseguit canviar l'estil del titol, concretament el color ara es rosa, abans era negre,
-    la mida és 33 pixels i el tipus de lletra es sans-serif*/
-    /*Només hi han tres tipus de famílies de lletra: serif, san-serif i monospace*/
-    
-    
-    /* 1. Submenús en mode fosc */
-    body[data-bs-theme="dark"] .dropdown-menu {
-      background-color: #2c2c2c !important;
-      border-color: #444;
+    body[data-bs-theme="dark"] {
+      --page: #111426;
+      --surface: rgba(28, 32, 54, .92);
+      --ink: #f3f4ff;
+      --muted: #b6bdd5;
+      --line: rgba(159, 146, 255, .22);
+      --shadow: 0 18px 55px rgba(0,0,0,.28);
+      background: radial-gradient(ellipse at 8% 12%, rgba(24,169,153,.12), transparent 30rem),
+                  radial-gradient(ellipse at 92% 38%, rgba(103,87,217,.16), transparent 34rem), var(--page);
     }
-    body[data-bs-theme="dark"] .dropdown-item {
-      color: #f8f9fa !important;
+    a { color: var(--accent); font-weight: 650; text-underline-offset: 3px; }
+    a:hover { color: var(--accent-2); }
+    body[data-bs-theme="dark"] a { color: #b8adff; }
+    body[data-bs-theme="dark"] a:hover { color: #72e0d1; }
+    .navbar {
+      padding: .8rem clamp(1rem, 3vw, 2.5rem);
+      color: var(--ink); background: var(--surface); border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     }
-    body[data-bs-theme="dark"] .dropdown-item:hover,
-    body[data-bs-theme="dark"] .dropdown-item:focus {
-      background-color: #3c3c3c !important;
-      color: #ffffff !important;
-    }
-
-    /* 2. Botó mode fosc/clar només icona */
-    #themeToggle {
-      border: none;
-      background: transparent;
-      font-size: 1.3rem;
-      color: inherit;
-    }
-
-    /* 3. Hamburguesa blanca en mode fosc */
-    .navbar-toggler {
-      border: none;
-    }
-    .navbar-toggler-icon {
-      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280,0,0,0.7%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-    }
-    body[data-bs-theme="dark"] .navbar-toggler-icon {
-      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.9%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-    }
-
-    /* 4. Logo circular i adaptatiu */
-    .logo {
-      width: 40px;
-      height: 40px;
-      object-fit: cover;
-    }
-    @media (max-width: 576px) {
-      .logo {
-        width: 30px;
-        height: 30px;
-      }
-    }
-    @media (min-width: 992px) {
-      .logo {
-        width: 50px;
-        height: 50px;
-      }
-    }
+    .navbar-brand { color: var(--ink) !important; letter-spacing: -.03em; }
+    .navbar-brand span { font-size: 1.12rem; }
+    .logo { width: 42px; height: 42px; object-fit: cover; border: 2px solid #fff; box-shadow: 0 4px 14px rgba(39,43,82,.2); }
+    .navbar-nav { gap: .35rem; }
+    .navbar .nav-link { color: var(--ink); border-radius: 999px; padding: .55rem .9rem !important; font-weight: 650; transition: .2s ease; }
+    .navbar .nav-link:hover, .navbar .nav-link:focus, .navbar .nav-link.show { color: var(--accent); background: rgba(103,87,217,.09); transform: translateY(-1px); }
+    body[data-bs-theme="dark"] .navbar .nav-link:hover, body[data-bs-theme="dark"] .navbar .nav-link:focus, body[data-bs-theme="dark"] .navbar .nav-link.show { color: #c4bbff; background: rgba(159,146,255,.13); }
+    .dropdown-menu { padding: .5rem; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); backdrop-filter: blur(18px); }
+    .dropdown-item { padding: .65rem .8rem; color: var(--ink); border-radius: 10px; }
+    .dropdown-item:hover, .dropdown-item:focus { color: var(--accent); background: rgba(103,87,217,.1); }
+    body[data-bs-theme="dark"] .dropdown-menu { background: #20243b; border-color: #3a3f5d; }
+    body[data-bs-theme="dark"] .dropdown-item { color: #f3f4ff; }
+    body[data-bs-theme="dark"] .dropdown-item:hover, body[data-bs-theme="dark"] .dropdown-item:focus { color: #fff; background: #343956; }
+    #themeToggle { display: inline-grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); background: rgba(103,87,217,.08); font-size: 1.15rem; transition: transform .25s ease, background .25s ease; }
+    #themeToggle:hover { transform: rotate(-12deg) scale(1.06); background: rgba(103,87,217,.16); }
+    body[data-bs-theme="dark"] #themeToggle { color: #ffe08a; background: rgba(255,224,138,.1); }
+    .navbar-toggler { border: 1px solid var(--line); border-radius: 12px; box-shadow: none !important; }
+    .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%236757d9' stroke-width='2' stroke-linecap='round' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+    body[data-bs-theme="dark"] .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23f3f4ff' stroke-width='2' stroke-linecap='round' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+    main.container { max-width: 1050px; padding-top: clamp(3rem, 8vw, 6.5rem) !important; padding-bottom: 5rem !important; }
+    .eyebrow { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: 1rem; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: 999px; color: var(--accent); background: var(--surface); font-size: .85rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+    body[data-bs-theme="dark"] .eyebrow { color: #b8adff; }
+    main h1 { max-width: 850px; margin-bottom: 1.4rem !important; color: var(--ink); font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1.08; letter-spacing: -.055em; text-wrap: balance; }
+    .title-mark { width: 86px; height: 6px; margin: 0 0 1.7rem; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .intro { max-width: 850px; margin-bottom: 2.4rem; padding: 1.35rem 1.5rem; border: 1px solid var(--line); border-left: 5px solid var(--accent-2); border-radius: 0 18px 18px 0; color: var(--muted); background: var(--surface); box-shadow: 0 10px 32px rgba(45,50,100,.06); font-size: clamp(1.05rem, 2vw, 1.2rem); }
+    .content-card { margin: 1.4rem 0; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); }
+    .content-card h2 { display: flex; align-items: center; gap: .7rem; margin: 0 0 1rem; font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 800; letter-spacing: -.03em; }
+    .content-card h2 i { color: var(--accent-2); font-size: 1.1em; }
+    .content-card p:last-child { margin-bottom: 0; }
+    .search-card { border-top: 4px solid var(--accent); }
+    .paper-card { border-top: 4px solid var(--accent-2); }
+    .reflection-card { border-top: 4px solid #f0ad4e; }
+    .paper-reference { margin: 1rem 0 1.3rem; padding: 1rem 1.1rem; border-radius: 14px; background: rgba(103,87,217,.07); }
+    body[data-bs-theme="dark"] .paper-reference { background: rgba(159,146,255,.1); }
+    .paper-image { display: block; width: 100%; height: auto; margin: 1rem auto 0; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 12px 30px rgba(30,35,70,.12); }
+    .site-note { margin-top: 2rem; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 16px; color: var(--muted); background: rgba(103,87,217,.06); font-size: .95rem; }
+    @media (max-width: 991.98px) { .navbar-collapse { padding-top: .8rem; } .navbar-nav { align-items: stretch; } #themeToggle { margin: .4rem 0 .2rem .5rem; } }
+    @media (max-width: 575.98px) { main.container { padding-right: 1.1rem; padding-left: 1.1rem; } .intro { padding: 1rem; } .content-card { border-radius: 18px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
 </head>
 <body data-bs-theme="light">
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-light shadow sticky-top">
+  <nav class="navbar navbar-expand-lg sticky-top shadow-sm" aria-label="Navegació principal">
     <div class="container-fluid">
-      <!-- 5. Logo i text -->
-      <a class="navbar-brand d-flex align-items-center" href="#">
-        <img src="logo.png" alt="Logo" class="logo rounded-circle me-2">
+      <a class="navbar-brand d-flex align-items-center" href="https://velazquezpompeu66767.github.io/">
+        <img src="../logo.png" alt="Logo" class="logo rounded-circle me-2">
         <span class="fw-bold">Web de Alex</span>
       </a>
-
-      <!-- Botó menú mòbil -->
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Obre o tanca el menú">
         <span class="navbar-toggler-icon"></span>
       </button>
-
-      <!-- Menú -->
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <!-- Projecte 1 -->
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="fa-solid fa-diagram-project me-1"></i> IA vs Google Acàdemic
-            </a>
+            <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-diagram-project me-1"></i> IA vs Google Acadèmic</a>
             <ul class="dropdown-menu" aria-labelledby="proj1Dropdown">
-              <li><a class="dropdown-item" href="https://velazquezpompeu66767.github.io/ia"><i class="fa-solid fa-code me-1"></i> Comparem fonts d'informació </a></li>
-              <li><a class="dropdown-item" href="#"><i class="fa-solid fa-database me-1"></i> Projecte 1.2</a></li>
+              <li><a class="dropdown-item" href="https://velazquezpompeu66767.github.io/ia/"><i class="fa-solid fa-code me-1"></i> Comparem fonts d'informació</a></li>
+              <li><a class="dropdown-item" href="https://velazquezpompeu66767.github.io/t/"><i class="fa-solid fa-seedling me-1"></i> Estudi del tomàquet</a></li>
             </ul>
           </li>
-          <!-- Projecte 2 -->
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="proj2Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="fa-solid fa-folder-open me-1"></i> Projecte 2
-            </a>
+            <a class="nav-link dropdown-toggle" href="#" id="proj2Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-folder-open me-1"></i> Projecte 2</a>
             <ul class="dropdown-menu" aria-labelledby="proj2Dropdown">
               <li><a class="dropdown-item" href="#"><i class="fa-solid fa-chart-line me-1"></i> Projecte 2.1</a></li>
-              <li><a class="dropdown-item" href="#"><i class="fa-solid fa-cogs me-1"></i> Projecte 2.2</a></li>
+              <li><a class="dropdown-item" href="#"><i class="fa-solid fa-gears me-1"></i> Projecte 2.2</a></li>
             </ul>
           </li>
         </ul>
-        <!-- Botó mode clar/fosc -->
-        <button id="themeToggle" class="ms-2"><i class="fa-solid fa-moon"></i></button>
+        <button id="themeToggle" class="ms-2" type="button" aria-label="Canvia al mode fosc" title="Canvia el tema"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
       </div>
     </div>
   </nav>
 
-  <!-- Contingut -->
   <main class="container py-5">
-    <h1 class="display-5 fw-bold mb-4"> Comparació de la IA i Google Acàdemic </h1>
-    <p class="lead"> La IA que utilitzarem és un LLM o model de llenguatge gegant com ChatGPT, Gemini, Claude, Compilot, Grox i Perplexity <a href="https://agora.xtec.cat/ies-pompeu-fabra-martorell/">Institut Pompeu Fabra</a> 
-      de la matèria de Digitalització</p>
-  <ul>
- <p L'objectiu és tenir un espirit crític i científic en la recerca d'informació comparant l'informació 
-    de'<a href="https://scholar.google.com/?hl=ca/"> Google Acadèmic amb un model de llenguatge
-     <i> LLM (Large Language Model)/</i> que no és
-   intel.ligència artificial general perquè no existeix perquè es intel.ligencia artificial estreta.
-    Jo estudiaré el tomàquet i compararé en el meu cas la pera ecològica i convencional concretament si hi ha diferències estadisticamnet significatives entre
-      els tomàquets ecològics i tomàquets convencionals. Es a dir, si té més nutrients beneficiosos com: vitamines, minerals, polifenols, carotenoides... etc, un tom'aquet ecològic o convencional</p>
-     <p class="lead"> He buscat en Google Acadèmic "tomàquet organic vs conventional vitamin" i he trobat diversos
-       articles científics que citaré en format APA7 amb taules gràfics amb exeperiments reals</p>
-      
-    <p class="lead"> El primer article que compararé amb una IA té la següent referència APA7.
-      APA7 vol dir Associació Americana de Psicòlegs sèptima edició. És molt important perquè és un sistema 
-      de citar articles científics  que comença amb els cognoms dels autors i l'inicial del nom seguit de l'any de
-      publicació entre parèntesis i a continuació el títol de l' article i el nom de la revista i per finalitazar
-      el volum de la revista i lw pàgina incial i final</p>
-    
-      <p class="lead"> Uçurum O. H., Varis S., Alpsoy H. C., Keskin M. (2019)
+    <div class="eyebrow"><i class="fa-solid fa-flask" aria-hidden="true"></i> Projecte de recerca · Digitalització</div>
+    <h1>Comparació de la IA i Google Acadèmic</h1>
+    <div class="title-mark" aria-hidden="true"></div>
+    <p class="intro">La IA que utilitzarem és un LLM o model de llenguatge gran, com ChatGPT, Gemini, Claude, Copilot, Grok i Perplexity. Aquest treball forma part de la matèria de Digitalització de l'<a href="https://agora.xtec.cat/ies-pompeu-fabra-martorell/">Institut Pompeu Fabra</a>.</p>
 
-      <img src="tabla2.png">
-        
-       <h1 class="display-5 fw-bold mb-4">Com he fet el treball i què he après</h1>
-        <p>Per fer aquest treball, he utilitzat ChatGPT com a eina d'ajuda per buscar articles científics sobre les vitamines, els minerals i altres components del tomàquet. L'objectiu era trobar estudis que comparessin els tomàquets ecològics amb els convencionals i que presentessin les dades amb la mitjana i la desviació estàndard (mitjana ± SD).
-Primer, vaig buscar informació general sobre la composició nutricional del tomàquet, però després em vaig adonar que no era suficient posar només les mitjanes. El professor em va explicar que també havia d'indicar la variabilitat de les dades i citar articles científics concrets. Per això, vaig continuar buscant articles que complissin aquests requisits i vaig comprovar les pàgines on estaven publicats.
-Personalment, crec que ChatGPT pot ser una eina molt útil si s'utilitza correctament. En la meva opinió, la manera de formular les preguntes, és a dir, el prompt, influeix molt en els resultats que obtens. Si demanes informació massa general, pots rebre dades que no siguin prou precises o que no estiguin ben justificades. Per això, és important donar instruccions clares i demanar fonts científiques concretes.
-Tot i això, també he après que no n'hi ha prou amb tenir una versió de pagament o amb demanar les coses molt bé. La IA també es pot equivocar, i per això cal comprovar les dades amb les fonts originals. En aquest treball, he entès que és important revisar els articles, les taules i les unitats abans de presentar els resultats.
-En conclusió, crec que la IA és una bona eina per ajudar-nos a investigar, però no ha de substituir la comprovació de la informació. El més important és saber utilitzar-la, contrastar les dades i assegurar-se que les fonts són reals.
-</p>
-  </ul>    
-  <p class="lead">Aquesta és una plantilla web amb menú desplegable, icones Font Awesome, mode clar i fosc, i disseny responsiu per mòbil i ordinador utilitzant Bootstrap 5.3.8. Aquest és el punt de partida per editar tot i fer projectes amb el professor Francesc Pérez.</p>
+    <section class="content-card" aria-labelledby="objectiu-title">
+      <h2 id="objectiu-title"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Objectiu del treball</h2>
+      <p>L'objectiu és tenir un esperit crític i científic en la recerca d'informació, comparant la informació de <a href="https://scholar.google.com/?hl=ca/">Google Acadèmic</a> amb la d'un model de llenguatge <em>LLM (Large Language Model)</em>. Aquests models no són intel·ligència artificial general: són intel·ligència artificial estreta.</p>
+      <p>Jo estudiaré el tomàquet i compararé, en el meu cas, la pera ecològica i convencional, concretament si hi ha diferències estadísticament significatives entre els tomàquets ecològics i els convencionals. És a dir, si un tomàquet ecològic o convencional té més nutrients beneficiosos, com ara vitamines, minerals, polifenols i carotenoides.</p>
+    </section>
+
+    <section class="content-card search-card" aria-labelledby="cerca-title">
+      <h2 id="cerca-title"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Cerca d'articles científics</h2>
+      <p>He buscat a Google Acadèmic <strong>"tomàquet organic vs conventional vitamin"</strong> i he trobat diversos articles científics que citaré en format APA 7, amb taules i gràfics d'experiments reals.</p>
+    </section>
+
+    <section class="content-card paper-card" aria-labelledby="article-title">
+      <h2 id="article-title"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Primer article i referència</h2>
+      <p>El primer article que compararé amb una IA té la següent referència APA 7. APA 7 vol dir setena edició de l'Associació Americana de Psicologia. És un sistema per citar articles científics: comença amb els cognoms dels autors i les inicials dels noms, seguit de l'any de publicació entre parèntesis, el títol de l'article, el nom de la revista, el volum i les pàgines inicial i final.</p>
+      <div class="paper-reference"><strong>Uçurum, O. H., Varis, S., Alpsoy, H. C., &amp; Keskin, M. (2019).</strong></div>
+      <img class="paper-image" src="tabla2.png" alt="Taula de dades de l'article científic" loading="lazy">
+    </section>
+
+    <section class="content-card reflection-card" aria-labelledby="reflexio-title">
+      <h2 id="reflexio-title"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Com he fet el treball i què he après</h2>
+      <p>Per fer aquest treball, he utilitzat ChatGPT com a eina d'ajuda per buscar articles científics sobre les vitamines, els minerals i altres components del tomàquet. L'objectiu era trobar estudis que comparessin els tomàquets ecològics amb els convencionals i que presentessin les dades amb la mitjana i la desviació estàndard (mitjana ± SD).</p>
+      <p>Primer, vaig buscar informació general sobre la composició nutricional del tomàquet, però després em vaig adonar que no era suficient posar només les mitjanes. El professor em va explicar que també havia d'indicar la variabilitat de les dades i citar articles científics concrets. Per això, vaig continuar buscant articles que complissin aquests requisits i vaig comprovar les pàgines on estaven publicats.</p>
+      <p>Personalment, crec que ChatGPT pot ser una eina molt útil si s'utilitza correctament. En la meva opinió, la manera de formular les preguntes, és a dir, el prompt, influeix molt en els resultats que obtens. Si demanes informació massa general, pots rebre dades que no siguin prou precises o que no estiguin ben justificades. Per això, és important donar instruccions clares i demanar fonts científiques concretes.</p>
+      <p>Tot i això, també he après que no n'hi ha prou amb tenir una versió de pagament o amb demanar les coses molt bé. La IA també es pot equivocar, i per això cal comprovar les dades amb les fonts originals. En aquest treball, he entès que és important revisar els articles, les taules i les unitats abans de presentar els resultats.</p>
+      <p>En conclusió, crec que la IA és una bona eina per ajudar-nos a investigar, però no ha de substituir la comprovació de la informació. El més important és saber utilitzar-la, contrastar les dades i assegurar-se que les fonts són reals.</p>
+    </section>
+
+    <p class="site-note"><i class="fa-solid fa-circle-info me-2" aria-hidden="true"></i>Aquesta pàgina utilitza Bootstrap 5.3.8 i Font Awesome. És responsiva per a mòbils i ordinadors i inclou un menú desplegable i un selector de mode clar/fosc. Aquest és el punt de partida per editar projectes amb el professor Francesc Pérez.</p>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    // Mode clar/fosc amb canvi d'icona
     const themeToggle = document.getElementById('themeToggle');
     const themeIcon = themeToggle.querySelector('i');
 
     themeToggle.addEventListener('click', () => {
-      if (document.body.getAttribute('data-bs-theme') === 'dark') {
-        document.body.setAttribute('data-bs-theme', 'light');
-        themeIcon.classList.remove('fa-sun');
-        themeIcon.classList.add('fa-moon');
-      } else {
-        document.body.setAttribute('data-bs-theme', 'dark');
-        themeIcon.classList.remove('fa-moon');
-        themeIcon.classList.add('fa-sun');
-      }
+      const darkMode = document.body.getAttribute('data-bs-theme') !== 'dark';
+      document.body.setAttribute('data-bs-theme', darkMode ? 'dark' : 'light');
+      themeIcon.classList.toggle('fa-moon', !darkMode);
+      themeIcon.classList.toggle('fa-sun', darkMode);
+      themeToggle.setAttribute('aria-label', darkMode ? 'Canvia al mode clar' : 'Canvia al mode fosc');
     });
   </script>
 </body>
