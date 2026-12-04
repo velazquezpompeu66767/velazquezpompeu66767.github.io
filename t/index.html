@@ -125,6 +125,53 @@
       margin: 1rem auto;
     }
 
+    /* Targeta destacada per a la interpretació del contrast */
+    .analisi-estudi {
+      border-left-color: var(--verd-fosc);
+      background: linear-gradient(135deg, #e8f5e9 0%, #fff 100%);
+      padding: 1.25rem 1.4rem;
+    }
+    .analisi-estudi h3 {
+      margin: 0 0 .8rem;
+      color: var(--verd-fosc);
+      font-size: 1.1rem;
+    }
+    .analisi-estudi p { margin: .65rem 0; }
+    .analisi-valors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+      margin: 1rem 0;
+    }
+    .analisi-valor {
+      flex: 1 1 150px;
+      padding: .65rem .8rem;
+      border: 1px solid #c8e6c9;
+      border-radius: 8px;
+      background: #fff;
+      text-align: center;
+    }
+    .analisi-valor small {
+      display: block;
+      color: #555;
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+    }
+    .analisi-valor strong {
+      display: block;
+      color: var(--verd-fosc);
+      font-size: 1.15rem;
+    }
+    .analisi-conclusio {
+      padding: .8rem 1rem;
+      margin-top: 1rem;
+      background: #fff;
+      border-left: 4px solid var(--verd);
+      border-radius: 0 6px 6px 0;
+    }
+
     @media (max-width: 640px) {
       .dues-cols { grid-template-columns: 1fr; }
     }
@@ -133,6 +180,7 @@
       h1 { font-size: 1.15rem; }
       table { font-size: .82rem; min-width: 460px; }
       th, td { padding: .35rem; }
+      .analisi-estudi { padding: 1rem; }
     }
   </style>
 </head>
@@ -236,17 +284,35 @@
 
 <div class="box avís">
   <strong>Com s'interpreta la taula?</strong>
-  En una prova bilateral es rebutja la hipòtesi nul·la quan
-  \(|t|&gt;1{,}974\).
+  En una prova bilateral es rebutja la hipòtesi nul·la quan \(|t|&gt;1{,}974\).
 </div>
 
 <h2>4. Anàlisi de la taula t de Student</h2>
 
-<div class="box result">
-  <p>Per interpretar els resultats, he consultat la taula de valors crítics de la t de Student. En el meu cas, he utilitzat <strong>168 graus de llibertat</strong> i un nivell de significació de <strong>0,05 (5%)</strong>, en una prova bilateral.</p>
-  <p>El valor crític que correspon a aquestes dades és <strong>1,974</strong>.</p>
-  <p>El meu resultat calculat és <strong>86,45</strong>, que és molt superior al valor crític de <strong>1,974</strong>.</p>
-  <p>Per tant, rebutgem la hipòtesi que les dues mitjanes són iguals i concloem que hi ha una diferència estadísticament significativa entre els <strong>tomàquets ecològics i els convencionals</strong>.</p>
+<div class="box result analisi-estudi">
+  <h3>Interpretació dels resultats</h3>
+  <p>Per interpretar els resultats, he consultat la taula de valors crítics de la t de Student. En el meu cas, he utilitzat 168 graus de llibertat i un nivell de significació de 0,05 (5%), en una prova bilateral.</p>
+
+  <div class="analisi-valors" aria-label="Valors principals de la prova">
+    <div class="analisi-valor">
+      <small>Graus de llibertat</small>
+      <strong>168</strong>
+    </div>
+    <div class="analisi-valor">
+      <small>Valor crític t</small>
+      <strong>±1,974</strong>
+    </div>
+    <div class="analisi-valor">
+      <small>Resultat calculat</small>
+      <strong>86,45</strong>
+    </div>
+  </div>
+
+  <p>El valor crític que correspon a aquestes dades és <strong>1,974</strong>. El meu resultat calculat és <strong>86,45</strong>, que és molt superior al valor crític.</p>
+
+  <div class="analisi-conclusio">
+    Per tant, rebutgem la hipòtesi que les dues mitjanes són iguals i concloem que hi ha una <strong>diferència estadísticament significativa</strong> entre els tomàquets ecològics i els convencionals.
+  </div>
 </div>
 
 <h2>5. Conclusions</h2>
