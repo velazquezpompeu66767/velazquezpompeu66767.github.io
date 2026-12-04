@@ -1,330 +1,81 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estudi del tomàquet ecològica i convencional</title>
-
-<script>
-window.MathJax = {
-  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
-  svg: { fontCache: 'global' }
-};
-</script>
-<script id="MathJax-script" async
-  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-
-<style>
-  :root {
-    --verd: #2e7d32;
-    --verd-fosc: #1b5e20;
-    --verd-clar: #e8f5e9;
-    --groc: #fff8e1;
-    --taronja: #ef6c00;
-    --blau: #1565c0;
-    --blau-clar: #e3f2fd;
-    --vermell: #c62828;
-    --vermell-clar: #ffebee;
-    --gris: #f5f5f5;
-    --text: #1a1a1a;
-  }
-  * { box-sizing: border-box; }
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    max-width: 1000px;
-    margin: 1.5rem auto;
-    padding: 0 1rem;
-    line-height: 1.65;
-    color: var(--text);
-    background: #fafafa;
-  }
-  h1 { color: var(--verd-fosc); border-bottom: 3px solid var(--verd); padding-bottom: .3rem; font-size: 1.4rem; }
-  h2 { color: var(--verd); margin-top: 1.8rem; font-size: 1.15rem; border-left: 4px solid var(--verd); padding-left: .6rem; }
-  h3 { color: var(--verd-fosc); font-size: 1.02rem; margin-top: 1.2rem; }
-
-  .box {
-    background: #fff;
-    border-left: 5px solid var(--verd);
-    padding: 1rem 1.2rem;
-    margin: 1rem 0;
-    border-radius: 0 8px 8px 0;
-    box-shadow: 0 1px 4px rgba(0,0,0,.08);
-  }
-  .box.nota { background: var(--groc); border-left-color: var(--taronja); font-size: .93rem; }
-  .box.result { background: var(--verd-clar); border-left-color: var(--verd-fosc); font-weight: 600; }
-  .box.avís { background: var(--vermell-clar); border-left-color: var(--vermell); }
-  .box.info { background: var(--blau-clar); border-left-color: var(--blau); }
-
-  /* Taula resum */
-  .taula-wrap {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    border-radius: 8px;
-    box-shadow: 0 1px 4px rgba(0,0,0,.08);
-    background: #fff;
-    margin: 1rem 0;
-  }
-  table.resum {
-    border-collapse: collapse;
-    width: 100%;
-    min-width: 520px;
-    font-size: .92rem;
-  }
-  table.resum th,
-  table.resum td {
-    border: 1px solid #c8e6c9;
-    padding: .5rem .6rem;
-    text-align: center;
-    white-space: nowrap;
-  }
-  table.resum thead th {
-    background: var(--verd);
-    color: #fff;
-    font-size: .9rem;
-  }
-  table.resum tbody tr:nth-child(even) { background: var(--gris); }
-  table.resum tbody tr:hover { background: var(--verd-clar); }
-
-  /* Taula comparació bilateral vs unilateral */
-  table.comparacio {
-    border-collapse: collapse;
-    width: 100%;
-    min-width: 540px;
-    font-size: .92rem;
-  }
-  table.comparacio th,
-  table.comparacio td {
-    border: 1px solid #c8e6c9;
-    padding: .5rem .6rem;
-    text-align: center;
-  }
-  table.comparacio thead th {
-    background: #37474f;
-    color: #fff;
-    font-size: .9rem;
-  }
-  table.comparacio tbody tr.bil td:first-child { border-left: 4px solid var(--blau); }
-  table.comparacio tbody tr.uni td:first-child { border-left: 4px solid var(--vermell); }
-  table.comparacio tbody tr.bil { background: #e3f2fd; }
-  table.comparacio tbody tr.uni { background: #ffebee; }
-  .ok { color: #2e7d32; font-weight: 700; }
-  .no { color: #c62828; font-weight: 700; }
-
-  /* Passos càlcul */
-  .calc {
-    background: #fff;
-    border: 1px solid #c8e6c9;
-    border-radius: 8px;
-    padding: .8rem 1rem;
-    margin: .8rem 0;
-    overflow-x: auto;
-  }
-  .calc .et {
-    font-size: .8rem;
-    text-transform: uppercase;
-    letter-spacing: .5px;
-    color: #666;
-    font-weight: 700;
-    margin-bottom: .3rem;
-  }
-
-  /* Dues columnes conclusions */
-  .dues-cols {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin: 1rem 0;
-  }
-  .dues-cols > div {
-    background: #fff;
-    border-radius: 8px;
-    padding: 1rem;
-    box-shadow: 0 1px 4px rgba(0,0,0,.08);
-  }
-  .dues-cols .bil { border-top: 4px solid var(--blau); }
-  .dues-cols .uni { border-top: 4px solid var(--vermell); }
-  .dues-cols h4 { margin: 0 0 .5rem; font-size: 1rem; }
-  .dues-cols .bil h4 { color: var(--blau); }
-  .dues-cols .uni h4 { color: var(--vermell); }
-  @media (max-width: 640px) { .dues-cols { grid-template-columns: 1fr; } }
-
-  @media (max-width: 600px) {
-    body { font-size: 15px; padding: 0 .6rem; }
-    h1 { font-size: 1.15rem; }
-    table.resum, table.comparacio { font-size: .82rem; min-width: 460px; }
-    table.resum th, table.resum td,
-    table.comparacio th, table.comparacio td { padding: .35rem .35rem; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comparació del contingut de licopè en tomàquets ecològics i convencionals amb una prova t de Student.">
+  <title>Estudi del tomàquet i taula t de Student</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #2e7d32;
+      --green-dark: #1b5e20;
+      --green-pale: #e8f5e9;
+      --blue-pale: #e3f2fd;
+      --ink: #1a1a1a;
+      --line: #c8e6c9;
+      --surface: #fff;
+      --page: #f7faf7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      color: var(--ink);
+      background: var(--page);
+      font: 1rem/1.7 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    h1 { color: var(--green-dark); border-bottom: 3px solid var(--green); padding-bottom: .5rem; }
+    h2 { margin-top: 2rem; color: var(--green); font-size: 1.3rem; }
+    .card { margin: 1rem 0; padding: 1rem 1.25rem; border-left: 5px solid var(--green); border-radius: 0 10px 10px 0; background: var(--surface); box-shadow: 0 2px 10px #0000000d; }
+    .result { background: var(--green-pale); border-left-color: var(--green-dark); }
+    .table-wrap { overflow-x: auto; margin: 1rem 0; border-radius: 8px; background: var(--surface); box-shadow: 0 2px 10px #0000000d; }
+    table { width: 100%; border-collapse: collapse; min-width: 540px; }
+    th, td { padding: .7rem .8rem; border: 1px solid var(--line); text-align: center; }
+    thead th { color: #fff; background: var(--green); }
+    tbody tr:nth-child(even) { background: #f3f7f3; }
+    .highlight { background: var(--blue-pale) !important; font-weight: 700; }
+    @media (max-width: 600px) { body { padding: 1rem; font-size: .95rem; } h1 { font-size: 1.5rem; } }
+  </style>
 </head>
 <body>
+  <h1>Estudi del tomàquet ecològic i convencional</h1>
 
-<h1>Estudi del tomàquet ecològica i convencional</h1>
-
-<div class="box nota">
-  <strong>Context.</strong> Jo Alex he trobat un article cientific en Google Academic  <em>PubMed</em> que compara el contingut de
-  <strong>licopè (mg/100 g)</strong> en tomàquets ecològics vs. convencionals. L'article dóna
-  <strong>mitjana</strong>, <strong>desviació estàndard (SD)</strong> i <strong>mida de mostra (n)</strong>
-  per a cada grup. Pots vwure les dades de l'article en la seguent captura de pantalla:
-  <ing src="taula67.png">  
-</div>La taula anterior prové de l'article científic que citem en estil APA7 que
-es molt utilitzat en educació i psicologia perquè va ser creat per la Associació
-Americana de Psicòlegs en la seva setena edició. En enginyeria s'utilitza l'estil de 
-cites IEEE que es de l'institut d' enginyers elèctric i electrònics. 
-Publicar en una revista de aquestes pot suposar uns 3.000$, hi ha algunes revistes gratuïtes
-i algunes revistes híbrides que pots decidir pagar o no pagar. Si pagues tothom té accés a la 
-revista només al teu article concret, i si no ho fas les persones han de pagar per veure't(article)
-  
-  
-</p>
-  Coyago-Cruz E., Corell, Moriana A., Mapelli-Brahm P., Hernanz D.,
-   C. M. Stinco, Beltrán-Sinchiguano E., J. Meléndez-Martínez A.
-   Study of commercial quality parameters, sugars, phenolics, carotenoids and plastids in different tomato varieties
-  <a  https://doi.org/10.1016/j.foodchem.2018.10.139 a>
-
-<!-- ============================================================ -->
-<h2>1. Dades extretes de l'article</h2>
-
-<div class="taula-wrap">
-  <table class="resum">
-    <thead>
-      <tr>
-        <th>Grup</th>
-        <th>\(n\)</th>
-        <th>Mitjana \(\bar{x}\)</th>
-        <th>SD \(s\)</th>
-        <th>Variància \(s^2\)</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Ecològic (A)</td>
-        <td>150</td>
-        <td>11.16</td>
-        <td>0.71</td>
-        <td>0,5041</td>
-      </tr>
-      <tr>
-        <td>Convencional (B)</td>
-        <td>150</td>
-        <td>5.99</td>
-        <td>0.18</td>
-        <td>0,0324</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<!-- ============================================================ -->
-<h2>2. Càlcul del test t de Welch</h2>
-
-<div class="calc">
-  <div class="et">Estadístic t</div>
-  \[
-   t = \frac{11{,}16 - 5{,}99}{\sqrt{\frac{0{,}5041}{150} + \frac{0{,}0324}{150}}}
-     = \frac{5{,}17}{\sqrt{0{,}0033607 + 0{,}000216}}
-     = \frac{5{,}17}{\sqrt{0{,}0035767}}
-      \approx 86{,}48
-  \]
-</div>
-
-<div class="calc">
-  <div class="et">Graus de llibertat de Welch</div>
-  \[
-   df = \frac{(0{,}0033607 + 0{,}000216)^2}{\frac{(0{,}0033607)^2}{149} + \frac{(0{,}000216)^2}{149}}
-      = \frac{0{,}00001282}{0{,}0000000761}
-        \approx 168{,}07 \;\; \text{(aproximadament 168)}
-  \]
-</div>
-
-<!-- ============================================================ -->
-<h2>3. Comparació amb la taula t (α = 0,05)</h2>
-
-<div class="taula-wrap">
-  <table class="comparacio">
-    <thead>
-      <tr>
-        <th>Tipus de contrast</th>
-        <th>Valor crític \(t_{crit}\)</th>
-        <th>Comparació</th>
-        <th>Decisió</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr class="bil">
-        <td><strong>Bilateral</strong><br><span style="font-size:.8rem">(α/2 = 0,025, df = 21)</span></td>
-        <td>2,080</td>
-        <td>\(1{,}915 < 2{,}080\)</td>
-        <td class="no">❌ No rebutgem H₀</td>
-      </tr>
-      <tr class="uni">
-        <td><strong>Unilateral</strong><br><span style="font-size:.8rem">(α = 0,05, df = 21)</span></td>
-        <td>1,721</td>
-        <td>\(1{,}915 > 1{,}721\)</td>
-        <td class="ok">✅ Rebutgem H₀</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<!-- ============================================================ -->
-<h2>4. Conclusions</h2>
-
-<div class="dues-cols">
-  <div class="bil">
-    <h4>Conclusió bilateral</h4>
-    <p>
-      Amb un contrast <strong>bilateral</strong> (α = 0,05), \(t = 1{,}915\)
-      <strong>no supera</strong> el valor crític \(t_{0{,}025}(21) = 2{,}080\).
-    </p>
-    <p>
-      Per tant, <strong>no hi ha evidència suficient</strong> per afirmar que el contingut de licopè
-      difereixi entre tomàquets ecològics i convencionals. La diferència observada
-      (0,90 mg/100 g) podria ser deguda a l'atzar mostral.
-    </p>
+  <div class="card">
+    <strong>Context.</strong> En aquest treball es compara el contingut de licopè (mg/100 g) en tomàquets ecològics i convencionals a partir de les mitjanes, les desviacions estàndard i les mides de mostra indicades a l'article científic.
   </div>
-  <div class="uni">
-    <h4>Conclusió unilateral</h4>
-    <p>
-      Si <strong>abans de veure les dades</strong> haguéssim formulat la hipòtesi direccional
-      \(H_1: \mu_{eco} > \mu_{conv}\) (per exemple, perquè estudis previs suggereixen que l'estrès
-      de la planta afavoreix la síntesi de licopè), amb un contrast <strong>unilateral</strong> (α = 0,05),
-      \(t = 1{,}915\) <strong>sí supera</strong> el valor crític \(t_{0{,}05}(21) = 1{,}721\).
-    </p>
-    <p>
-      Conclouríem que el tomàquet ecològic té <strong>significativament més licopè</strong>
-      que el convencional.
-    </p>
+
+  <h2>1. Dades de l'estudi</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Grup</th><th>Mida de mostra (n)</th><th>Mitjana</th><th>Desviació estàndard</th><th>Variància</th></tr></thead>
+      <tbody>
+        <tr><td>Tomàquet ecològic</td><td>150</td><td>11,16</td><td>0,71</td><td>0,5041</td></tr>
+        <tr><td>Tomàquet convencional</td><td>150</td><td>5,99</td><td>0,18</td><td>0,0324</td></tr>
+      </tbody>
+    </table>
   </div>
-</div>
 
-<!-- ============================================================ -->
-<h2>5. Lliçó didàctica</h2>
+  <h2>2. Taula t de Student</h2>
+  <p>Per a una prova bilateral amb un nivell de significació de \(\alpha = 0,05\), es reparteix el nivell de significació entre les dues cues: \(\alpha/2 = 0,025\). Amb 168 graus de llibertat, el valor crític és aproximadament 1,974.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Graus de llibertat (df)</th><th>Significació (α)</th><th>Tipus de prova</th><th>Valor crític t</th></tr></thead>
+      <tbody><tr class="highlight"><td>168</td><td>0,05</td><td>Bilateral (0,025 a cada cua)</td><td>±1,974</td></tr></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <strong>Com s'interpreta la taula?</strong> En una prova bilateral, es rebutja la hipòtesi nul·la quan el valor absolut de l'estadístic calculat és més gran que el valor crític: \(|t| &gt; 1,974\).
+  </div>
 
-<div class="box avís">
-  <strong>⚠️ El mateix conjunt de dades pot donar conclusions oposades segons el tipus de contrast!</strong>
-  <ul style="margin:.5rem 0 0">
-    <li><strong>Bilateral</strong> → més conservador, més difícil rebutjar H₀.</li>
-    <li><strong>Unilateral</strong> → més potent, però <strong>només vàlid si la direcció s'havia decidit abans de mirar les dades</strong>.</li>
-    <li>Triar unilateral <em>després</em> de veure que el bilateral no és significatiu és <strong>mala praxi</strong> (infla el risc d'error tipus I).</li>
-  </ul>
-</div>
-
-<div class="box result">
-  <strong>Resum en una línia:</strong> Amb les mateixes dades (\(t = 1{,}915\), df = 21):
-  bilateral → <strong>no significatiu</strong>; unilateral → <strong>significatiu</strong>.
-  La diferència és que el bilateral reparteix α entre les dues cues i exigeix un \(t\)
-  més gran per rebutjar H₀.
-
-<div class="box nota">
-  <h3>Explicación 71</h3>
-  <img
-    src="explicacion%2071.png"
-    alt="Captura de la explicación 71"
-    style="display:block; max-width:100%; height:auto; margin:1rem auto;"
-  >
-</div>
-</div>
-
+  <h2>3. Anàlisi de la prova t</h2>
+  <div class="card result">
+    <p>Per interpretar els resultats, he consultat la taula de valors crítics de la t de Student. En el meu cas, he utilitzat <strong>168 graus de llibertat</strong> i un nivell de significació de <strong>0,05 (5%)</strong>, en una prova bilateral.</p>
+    <p>El valor crític que correspon a aquestes dades és <strong>1,974</strong>.</p>
+    <p>El meu resultat calculat és <strong>86,45</strong>, que és molt superior al valor crític de <strong>1,974</strong>.</p>
+    <p>Per tant, rebutgem la hipòtesi que les dues mitjanes són iguals i concloem que hi ha una diferència estadísticament significativa entre els <strong>tomàquets ecològics i els convencionals</strong>.</p>
+  </div>
+  <p><strong>Conclusió:</strong> Amb aquestes dades i una prova bilateral amb \(\alpha = 0,05\), el resultat és estadísticament significatiu. Això indica una diferència entre les mitjanes observades; per si sol, el test no demostra que l'agricultura ecològica sigui la causa de la diferència.</p>
 </body>
 </html>
