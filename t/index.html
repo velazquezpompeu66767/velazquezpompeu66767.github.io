@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Estudi i contrast t de Welch per comparar el contingut de licopè en tomàquets ecològics i convencionals.">
   <title>Estudi del tomàquet ecològic i convencional</title>
-
   <script>
     window.MathJax = {
       tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
@@ -13,382 +12,141 @@
     };
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-
   <style>
     :root {
-      --verd: #2e7d32;
-      --verd-fosc: #1b5e20;
-      --verd-clar: #e8f5e9;
-      --groc: #fff8e1;
-      --taronja: #ef6c00;
-      --blau: #1565c0;
-      --blau-clar: #e3f2fd;
-      --vermell: #c62828;
-      --vermell-clar: #ffebee;
-      --gris: #f5f5f5;
-      --text: #1a1a1a;
-      --ombra: 0 5px 18px rgba(27, 94, 32, .09);
+      --verd: #2e7d32; --verd-fosc: #1b5e20; --verd-clar: #e8f5e9;
+      --groc: #fff8e1; --taronja: #ef6c00; --blau: #1565c0;
+      --blau-clar: #e3f2fd; --vermell: #c62828; --vermell-clar: #ffebee;
+      --gris: #f5f5f5; --text: #1a1a1a; --ombra: 0 5px 18px rgba(27, 94, 32, .09);
     }
-
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-
     body {
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      max-width: 1000px;
-      margin: 2rem auto;
-      padding: 2rem clamp(.8rem, 3vw, 2rem);
-      line-height: 1.7;
-      color: var(--text);
-      background:
-        radial-gradient(ellipse at top left, rgba(200, 230, 201, .38), transparent 38rem),
-        #f6f9f5;
+      max-width: 1000px; margin: 2rem auto; padding: 2rem clamp(.8rem, 3vw, 2rem);
+      line-height: 1.7; color: var(--text);
+      background: radial-gradient(ellipse at top left, rgba(200, 230, 201, .38), transparent 38rem), #f6f9f5;
     }
-
-    h1 {
-      color: var(--verd-fosc);
-      border-bottom: 4px solid var(--verd);
-      padding: 0 0 .8rem;
-      margin: 0 0 1.8rem;
-      font-size: clamp(1.55rem, 4vw, 2.2rem);
-      line-height: 1.25;
-      letter-spacing: -.025em;
-    }
-
-    h2 {
-      color: var(--verd-fosc);
-      margin: 2.4rem 0 1rem;
-      padding: .35rem 0 .35rem .8rem;
-      font-size: 1.25rem;
-      border-left: 5px solid var(--verd);
-      border-bottom: 1px solid #d5e8d4;
-    }
-
+    h1 { color: var(--verd-fosc); border-bottom: 4px solid var(--verd); padding: 0 0 .8rem; margin: 0 0 1.8rem; font-size: clamp(1.55rem, 4vw, 2.2rem); line-height: 1.25; letter-spacing: -.025em; }
+    h2 { color: var(--verd-fosc); margin: 2.4rem 0 1rem; padding: .35rem 0 .35rem .8rem; font-size: 1.25rem; border-left: 5px solid var(--verd); border-bottom: 1px solid #d5e8d4; }
     h3 { color: var(--verd-fosc); font-size: 1.05rem; margin-top: 1.2rem; }
     p { margin: .7rem 0; }
-
-    .box {
-      background: #fff;
-      border-left: 5px solid var(--verd);
-      padding: 1.1rem 1.3rem;
-      margin: 1.2rem 0;
-      border-radius: 0 10px 10px 0;
-      box-shadow: var(--ombra);
-    }
-
-    .box.nota {
-      background: linear-gradient(135deg, #fff8e1, #fffdf6);
-      border-left-color: var(--taronja);
-      font-size: .96rem;
-    }
-
-    .box.result {
-      background: linear-gradient(135deg, #e8f5e9, #f8fff8);
-      border-left-color: var(--verd-fosc);
-      font-weight: 600;
-    }
-
-    .box.avís {
-      background: linear-gradient(135deg, #ffebee, #fffafa);
-      border-left-color: var(--vermell);
-    }
-
-    .box.info {
-      background: linear-gradient(135deg, #e3f2fd, #f8fcff);
-      border-left-color: var(--blau);
-    }
-
-    .taula-wrap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      border-radius: 10px;
-      box-shadow: var(--ombra);
-      background: #fff;
-      margin: 1.2rem 0;
-    }
-
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      min-width: 520px;
-      font-size: .93rem;
-    }
-
-    th, td {
-      border: 1px solid #d5e8d4;
-      padding: .7rem .75rem;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    thead th {
-      background: linear-gradient(120deg, var(--verd-fosc), var(--verd));
-      color: #fff;
-      font-size: .9rem;
-      letter-spacing: .015em;
-    }
-
+    .box { background: #fff; border-left: 5px solid var(--verd); padding: 1.1rem 1.3rem; margin: 1.2rem 0; border-radius: 0 10px 10px 0; box-shadow: var(--ombra); }
+    .box.nota { background: linear-gradient(135deg, #fff8e1, #fffdf6); border-left-color: var(--taronja); font-size: .96rem; }
+    .box.result { background: linear-gradient(135deg, #e8f5e9, #f8fff8); border-left-color: var(--verd-fosc); font-weight: 600; }
+    .box.avís { background: linear-gradient(135deg, #ffebee, #fffafa); border-left-color: var(--vermell); }
+    .box.info { background: linear-gradient(135deg, #e3f2fd, #f8fcff); border-left-color: var(--blau); }
+    .taula-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; box-shadow: var(--ombra); background: #fff; margin: 1.2rem 0; }
+    table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: .93rem; }
+    th, td { border: 1px solid #d5e8d4; padding: .7rem .75rem; text-align: center; white-space: nowrap; }
+    thead th { background: linear-gradient(120deg, var(--verd-fosc), var(--verd)); color: #fff; font-size: .9rem; letter-spacing: .015em; }
     tbody tr:nth-child(even) { background: #f7faf7; }
     tbody tr:hover { background: var(--verd-clar); }
     tbody tr.destacada { background: var(--blau-clar); font-weight: 700; }
-
-    .calc {
-      background: #fff;
-      border: 1px solid #d5e8d4;
-      border-left: 5px solid var(--verd);
-      border-radius: 0 10px 10px 0;
-      padding: 1rem 1.2rem;
-      margin: 1rem 0;
-      overflow-x: auto;
-      box-shadow: var(--ombra);
-    }
-
-    .calc .et {
-      font-size: .78rem;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      color: #58705a;
-      font-weight: 800;
-      margin-bottom: .4rem;
-    }
-
-    .dues-cols {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin: 1.2rem 0;
-    }
-
-    .dues-cols > div {
-      background: #fff;
-      border-radius: 10px;
-      padding: 1.2rem;
-      box-shadow: var(--ombra);
-    }
-
+    .calc { background: #fff; border: 1px solid #d5e8d4; border-left: 5px solid var(--verd); border-radius: 0 10px 10px 0; padding: 1rem 1.2rem; margin: 1rem 0; overflow-x: auto; box-shadow: var(--ombra); }
+    .calc .et { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: #58705a; font-weight: 800; margin-bottom: .4rem; }
+    .dues-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.2rem 0; }
+    .dues-cols > div { background: #fff; border-radius: 10px; padding: 1.2rem; box-shadow: var(--ombra); }
     .dues-cols .bil { border-top: 5px solid var(--blau); }
     .dues-cols .uni { border-top: 5px solid var(--vermell); }
     .dues-cols h4 { margin: 0 0 .6rem; font-size: 1.05rem; }
     .dues-cols .bil h4 { color: var(--blau); }
     .dues-cols .uni h4 { color: var(--vermell); }
-
     .ok { color: #2e7d32; font-weight: 700; }
     .no { color: #c62828; font-weight: 700; }
-
-    .imatge {
-      display: block;
-      max-width: 100%;
-      height: auto;
-      margin: 1rem auto;
-      border-radius: 8px;
-    }
-
-    .analisi-estudi {
-      border-left-color: var(--verd-fosc);
-      background: linear-gradient(135deg, #e8f5e9 0%, #fff 100%);
-      padding: 1.25rem 1.4rem;
-    }
-
+    .imatge { display: block; max-width: 100%; height: auto; margin: 1rem auto; border-radius: 8px; }
+    .analisi-estudi { border-left-color: var(--verd-fosc); background: linear-gradient(135deg, #e8f5e9 0%, #fff 100%); padding: 1.25rem 1.4rem; }
     .analisi-estudi h3 { margin: 0 0 .8rem; color: var(--verd-fosc); font-size: 1.1rem; }
     .analisi-estudi p { margin: .65rem 0; }
-
-    .analisi-valors {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .65rem;
-      margin: 1rem 0;
-    }
-
-    .analisi-valor {
-      flex: 1 1 150px;
-      padding: .75rem .8rem;
-      border: 1px solid #c8e6c9;
-      border-radius: 9px;
-      background: #fff;
-      text-align: center;
-      box-shadow: 0 2px 7px rgba(27, 94, 32, .06);
-    }
-
-    .analisi-valor small {
-      display: block;
-      color: #555;
-      font-size: .76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-    }
-
+    .analisi-valors { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1rem 0; }
+    .analisi-valor { flex: 1 1 150px; padding: .75rem .8rem; border: 1px solid #c8e6c9; border-radius: 9px; background: #fff; text-align: center; box-shadow: 0 2px 7px rgba(27, 94, 32, .06); }
+    .analisi-valor small { display: block; color: #555; font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
     .analisi-valor strong { display: block; color: var(--verd-fosc); font-size: 1.2rem; }
-
-    .analisi-conclusio {
-      padding: .9rem 1rem;
-      margin-top: 1rem;
-      background: #fff;
-      border-left: 4px solid var(--verd);
-      border-radius: 0 7px 7px 0;
-    }
-
-    @media (max-width: 640px) {
-      body { margin: .5rem auto; padding: 1.1rem .75rem; }
-      .dues-cols { grid-template-columns: 1fr; }
-      .box { padding: .95rem 1rem; }
-      .analisi-estudi { padding: 1rem; }
-    }
-
-    @media (max-width: 600px) {
-      body { font-size: 15px; }
-      table { font-size: .82rem; min-width: 460px; }
-      th, td { padding: .45rem .4rem; }
-      h2 { font-size: 1.1rem; margin-top: 2rem; }
-    }
+    .analisi-conclusio { padding: .9rem 1rem; margin-top: 1rem; background: #fff; border-left: 4px solid var(--verd); border-radius: 0 7px 7px 0; }
+    @media (max-width: 640px) { body { margin: .5rem auto; padding: 1.1rem .75rem; } .dues-cols { grid-template-columns: 1fr; } .box { padding: .95rem 1rem; } .analisi-estudi { padding: 1rem; } }
+    @media (max-width: 600px) { body { font-size: 15px; } table { font-size: .82rem; min-width: 460px; } th, td { padding: .45rem .4rem; } h2 { font-size: 1.1rem; margin-top: 2rem; } }
   </style>
 </head>
 <body>
-
 <h1>Estudi del tomàquet ecològic i convencional</h1>
-
 <div class="box nota">
   <strong>Context.</strong> S'ha comparat el contingut de <strong>licopè (mg/100 g)</strong> en tomàquets ecològics i convencionals.
   L'article proporciona la <strong>mitjana</strong>, la <strong>desviació estàndard (SD)</strong> i la <strong>mida de mostra (n)</strong> de cada grup.
   <img class="imatge" src="taula67.png" alt="Captura de les dades de l'article">
 </div>
-
 <h2>1. Dades extretes de l'article</h2>
-
-<div class="taula-wrap">
-  <table>
-    <thead>
-      <tr>
-        <th>Grup</th><th>\(n\)</th><th>Mitjana \(\bar{x}\)</th><th>SD \(s\)</th><th>Variància \(s^2\)</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td>Ecològic (A)</td><td>150</td><td>11,16</td><td>0,71</td><td>0,5041</td></tr>
-      <tr><td>Convencional (B)</td><td>150</td><td>5,99</td><td>0,18</td><td>0,0324</td></tr>
-    </tbody>
-  </table>
-</div>
-
+<div class="taula-wrap"><table>
+  <thead><tr><th>Grup</th><th>\(n\)</th><th>Mitjana \(\bar{x}\)</th><th>SD \(s\)</th><th>Variància \(s^2\)</th></tr></thead>
+  <tbody><tr><td>Ecològic (A)</td><td>150</td><td>11,16</td><td>0,71</td><td>0,5041</td></tr><tr><td>Convencional (B)</td><td>150</td><td>5,99</td><td>0,18</td><td>0,0324</td></tr></tbody>
+</table></div>
 <h2>2. Càlcul del test t de Welch</h2>
-
-<div class="calc">
-  <div class="et">Estadístic t</div>
-  \[
-    t = \frac{11{,}16-5{,}99}{\sqrt{\frac{0{,}5041}{150}+\frac{0{,}0324}{150}}}
-    = \frac{5{,}17}{\sqrt{0{,}0033607+0{,}000216}}
-    = \frac{5{,}17}{\sqrt{0{,}0035767}}
-    \approx 86{,}41
-  \]
+<div class="calc"><div class="et">Estadístic t</div>
+  \[ t = \frac{11{,}16-5{,}99}{\sqrt{\frac{0{,}5041}{150}+\frac{0{,}0324}{150}}} = \frac{5{,}17}{\sqrt{0{,}0033607+0{,}000216}} = \frac{5{,}17}{\sqrt{0{,}0035767}} \approx 86{,}41 \]
 </div>
-
-<div class="calc">
-  <div class="et">Graus de llibertat de Welch</div>
-  \[
-    df = \frac{(0{,}0033607+0{,}000216)^2}{\frac{(0{,}0033607)^2}{149}+\frac{(0{,}000216)^2}{149}}
-    \approx 168{,}07 \approx 168
-  \]
+<div class="calc"><div class="et">Graus de llibertat de Welch</div>
+  \[ df = \frac{(0{,}0033607+0{,}000216)^2}{\frac{(0{,}0033607)^2}{149}+\frac{(0{,}000216)^2}{149}} \approx 168{,}07 \approx 168 \]
 </div>
-
 <h2>3. Taula t de Student i valors crítics</h2>
-
 <div class="box info">
-  Per a una prova <strong>bilateral</strong> amb un nivell de significació \(\alpha=0{,}05\),
-  el nivell es reparteix entre les dues cues: \(\alpha/2=0{,}025\).
+  Per a una prova <strong>bilateral</strong> amb un nivell de significació \(\alpha=0{,}05\), el nivell es reparteix entre les dues cues: \(\alpha/2=0{,}025\).
   Amb <strong>168 graus de llibertat</strong>, el valor crític aproximat és <strong>1,974</strong>.
 </div>
-
-<div class="taula-wrap">
-  <table>
-    <thead>
-      <tr>
-        <th>Graus de llibertat (df)</th>
-        <th>Significació (α)</th>
-        <th>Tipus de prova</th>
-        <th>Valor crític t</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr class="destacada"><td>168</td><td>0,05</td><td>Bilateral (dues cues)</td><td>±1,974</td></tr>
-      <tr><td>168</td><td>0,05</td><td>Unilateral (una cua)</td><td>1,654</td></tr>
-    </tbody>
-  </table>
-</div>
-
+<div class="taula-wrap"><table>
+  <thead><tr><th>Graus de llibertat (df)</th><th>Significació (α)</th><th>Tipus de prova</th><th>Valor crític t</th></tr></thead>
+  <tbody><tr class="destacada"><td>168</td><td>0,05</td><td>Bilateral (dues cues)</td><td>±1,974</td></tr><tr><td>168</td><td>0,05</td><td>Unilateral (una cua)</td><td>1,654</td></tr></tbody>
+</table></div>
 <div class="box nota">
-  <h3>Taula utilitzada</h3>
+  <h3>Taula de valors crítics de la t de Student</h3>
   <img class="imatge" src="Taula%20de%20valors%20cr%C3%ADtics%20de%20la%20t%20de%20Student.png" alt="Taula de valors crítics de la t de Student">
+  <h3>Taula t Student</h3>
+  <img class="imatge" src="taula%20t%20student.png" alt="Taula t Student">
 </div>
-
 <div class="dues-cols">
   <div class="bil">
     <h4>Prova de dues cues (bilateral)</h4>
     <p>La prova de dues cues serveix per saber si hi ha diferències entre dos grups, sense importar quin dels dos té un resultat més alt. En el nostre cas, la fem servir per comparar els tomàquets ecològics i els convencionals i veure si hi ha diferències en els seus valors nutricionals.</p>
     <p>Amb 168 graus de llibertat i un nivell de significació del 5 %, el valor crític és <strong>1,974</strong>. Com que el nostre resultat és <strong>86,41</strong> i és superior a aquest valor, podem dir que hi ha una diferència estadísticament significativa entre les dues mitjanes.</p>
   </div>
-
   <div class="uni">
     <h4>Prova d'una cua (unilateral)</h4>
     <p>La prova d'una cua serveix per comprovar si un grup té un resultat més alt o més baix que un altre. En el nostre estudi, la podríem utilitzar per saber si els tomàquets ecològics tenen una mitjana superior als convencionals.</p>
     <p>Amb 168 graus de llibertat i un nivell de significació del 5 %, el valor crític és <strong>1,654</strong>. Com que el nostre resultat és <strong>86,41</strong> i supera aquest valor, també podem dir que la diferència és estadísticament significativa.</p>
   </div>
 </div>
-
 <div class="box avís">
   <h3>Diferència entre les dues proves</h3>
   La diferència és que amb dues cues busquem qualsevol tipus de diferència, mentre que amb una cua només busquem una diferència en una direcció concreta.
 </div>
-
 <h2>4. Anàlisi de la taula t de Student</h2>
-
 <div class="box result analisi-estudi">
   <h3>Interpretació dels resultats</h3>
   <p>Per interpretar els resultats, he consultat la taula de valors crítics de la t de Student. En el meu cas, he utilitzat 168 graus de llibertat i un nivell de significació de 0,05 (5%), en una prova bilateral.</p>
-
   <div class="analisi-valors" aria-label="Valors principals de la prova">
     <div class="analisi-valor"><small>Graus de llibertat</small><strong>168</strong></div>
     <div class="analisi-valor"><small>Valor crític t</small><strong>±1,974</strong></div>
     <div class="analisi-valor"><small>Resultat calculat</small><strong>86,41</strong></div>
   </div>
-
   <p>El valor crític que correspon a aquestes dades és <strong>1,974</strong>. El meu resultat calculat és <strong>86,41</strong>, que és molt superior al valor crític.</p>
-
-  <div class="analisi-conclusio">
-    Per tant, rebutgem la hipòtesi que les dues mitjanes són iguals i concloem que hi ha una <strong>diferència estadísticament significativa</strong> entre els tomàquets ecològics i els convencionals.
-  </div>
+  <div class="analisi-conclusio">Per tant, rebutgem la hipòtesi que les dues mitjanes són iguals i concloem que hi ha una <strong>diferència estadísticament significativa</strong> entre els tomàquets ecològics i els convencionals.</div>
 </div>
-
 <h2>5. Conclusions</h2>
-
 <div class="dues-cols">
-  <div class="bil">
-    <h4>Contrast bilateral</h4>
-    <p>Amb \(t=86{,}41\), \(|t|&gt;1{,}974\). Per tant, es rebutja \(H_0\).</p>
-  </div>
-  <div class="bil">
-    <h4>Interpretació</h4>
-    <p>Existeix una diferència estadísticament significativa entre les mitjanes dels dos tipus de tomàquet.</p>
-  </div>
+  <div class="bil"><h4>Contrast bilateral</h4><p>Amb \(t=86{,}41\), \(|t|&gt;1{,}974\). Per tant, es rebutja \(H_0\).</p></div>
+  <div class="bil"><h4>Interpretació</h4><p>Existeix una diferència estadísticament significativa entre les mitjanes dels dos tipus de tomàquet.</p></div>
 </div>
-
 <h2>6. Lliçó didàctica</h2>
-
-<div class="box avís">
-  <ul>
-    <li><strong>Bilateral:</strong> es reparteix α entre les dues cues i és més conservador.</li>
-    <li><strong>Unilateral:</strong> només és vàlid si la direcció s'ha decidit abans de veure les dades.</li>
-    <li>Triar unilateral després de mirar els resultats és una mala pràctica estadística.</li>
-  </ul>
-</div>
-
+<div class="box avís"><ul>
+  <li><strong>Bilateral:</strong> es reparteix α entre les dues cues i és més conservador.</li>
+  <li><strong>Unilateral:</strong> només és vàlid si la direcció s'ha decidit abans de veure les dades.</li>
+  <li>Triar unilateral després de mirar els resultats és una mala pràctica estadística.</li>
+</ul></div>
 <div class="box result">
   <strong>Resum:</strong> Amb 168 graus de llibertat i \(\alpha=0{,}05\), el valor crític bilateral és 1,974 i l'unilateral és 1,654.
   Com que 86,41 és molt superior a tots dos, es rebutja la hipòtesi nul·la i la diferència és estadísticament significativa.
 </div>
-
 <div class="box nota">
   <h3>Explicación 71</h3>
   <img class="imatge" src="explicacion%2071.png" alt="Captura de la explicación 71">
 </div>
-
 </body>
 </html>
