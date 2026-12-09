@@ -31,7 +31,6 @@
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -189,7 +188,6 @@
       border-radius: 8px;
     }
 
-    /* Targeta destacada per a la interpretació del contrast */
     .analisi-estudi {
       border-left-color: var(--verd-fosc);
       background: linear-gradient(135deg, #e8f5e9 0%, #fff 100%);
@@ -275,28 +273,12 @@
   <table>
     <thead>
       <tr>
-        <th>Grup</th>
-        <th>\(n\)</th>
-        <th>Mitjana \(\bar{x}\)</th>
-        <th>SD \(s\)</th>
-        <th>Variància \(s^2\)</th>
+        <th>Grup</th><th>\(n\)</th><th>Mitjana \(\bar{x}\)</th><th>SD \(s\)</th><th>Variància \(s^2\)</th>
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <td>Ecològic (A)</td>
-        <td>150</td>
-        <td>11,16</td>
-        <td>0,71</td>
-        <td>0,5041</td>
-      </tr>
-      <tr>
-        <td>Convencional (B)</td>
-        <td>150</td>
-        <td>5,99</td>
-        <td>0,18</td>
-        <td>0,0324</td>
-      </tr>
+      <tr><td>Ecològic (A)</td><td>150</td><td>11,16</td><td>0,71</td><td>0,5041</td></tr>
+      <tr><td>Convencional (B)</td><td>150</td><td>5,99</td><td>0,18</td><td>0,0324</td></tr>
     </tbody>
   </table>
 </div>
@@ -310,7 +292,7 @@
     {\sqrt{\frac{0{,}5041}{150}+\frac{0{,}0324}{150}}}
     = \frac{5{,}17}{\sqrt{0{,}0033607+0{,}000216}}
     = \frac{5{,}17}{\sqrt{0{,}0035767}}
-    \approx 86{,}48
+    \approx 86{,}41
   \]
 </div>
 
@@ -323,7 +305,7 @@
   \]
 </div>
 
-<h2>3. Taula t de Student</h2>
+<h2>3. Taula t de Student i valors crítics</h2>
 
 <div class="box info">
   Per a una prova <strong>bilateral</strong> amb un nivell de significació \(\alpha=0{,}05\),
@@ -343,10 +325,10 @@
     </thead>
     <tbody>
       <tr class="destacada">
-        <td>168</td>
-        <td>0,05</td>
-        <td>Bilateral (0,025 a cada cua)</td>
-        <td>±1,974</td>
+        <td>168</td><td>0,05</td><td>Bilateral (dues cues)</td><td>±1,974</td>
+      </tr>
+      <tr>
+        <td>168</td><td>0,05</td><td>Unilateral (una cua)</td><td>1,654</td>
       </tr>
     </tbody>
   </table>
@@ -357,9 +339,23 @@
   <img class="imatge" src="taula%20t%20student.png" alt="Taula t de Student">
 </div>
 
+<div class="dues-cols">
+  <div class="bil">
+    <h4>Prova de dues cues (bilateral)</h4>
+    <p>La prova de dues cues serveix per saber si hi ha diferències entre dos grups, sense importar quin dels dos té un resultat més alt. En el nostre cas, la fem servir per comparar els tomàquets ecològics i els convencionals i veure si hi ha diferències en els seus valors nutricionals.</p>
+    <p>Amb 168 graus de llibertat i un nivell de significació del 5 %, el valor crític és <strong>1,974</strong>. Com que el nostre resultat és <strong>86,41</strong> i és superior a aquest valor, podem dir que hi ha una diferència estadísticament significativa entre les dues mitjanes.</p>
+  </div>
+
+  <div class="uni">
+    <h4>Prova d'una cua (unilateral)</h4>
+    <p>La prova d'una cua serveix per comprovar si un grup té un resultat més alt o més baix que un altre. En el nostre estudi, la podríem utilitzar per saber si els tomàquets ecològics tenen una mitjana superior als convencionals.</p>
+    <p>Amb 168 graus de llibertat i un nivell de significació del 5 %, el valor crític és <strong>1,654</strong>. Com que el nostre resultat és <strong>86,41</strong> i supera aquest valor, també podem dir que la diferència és estadísticament significativa.</p>
+  </div>
+</div>
+
 <div class="box avís">
-  <strong>Com s'interpreta la taula?</strong>
-  En una prova bilateral es rebutja la hipòtesi nul·la quan \(|t|&gt;1{,}974\).
+  <h3>Diferència entre les dues proves</h3>
+  La diferència és que amb dues cues busquem qualsevol tipus de diferència, mentre que amb una cua només busquem una diferència en una direcció concreta.
 </div>
 
 <h2>4. Anàlisi de la taula t de Student</h2>
@@ -369,21 +365,12 @@
   <p>Per interpretar els resultats, he consultat la taula de valors crítics de la t de Student. En el meu cas, he utilitzat 168 graus de llibertat i un nivell de significació de 0,05 (5%), en una prova bilateral.</p>
 
   <div class="analisi-valors" aria-label="Valors principals de la prova">
-    <div class="analisi-valor">
-      <small>Graus de llibertat</small>
-      <strong>168</strong>
-    </div>
-    <div class="analisi-valor">
-      <small>Valor crític t</small>
-      <strong>±1,974</strong>
-    </div>
-    <div class="analisi-valor">
-      <small>Resultat calculat</small>
-      <strong>86,45</strong>
-    </div>
+    <div class="analisi-valor"><small>Graus de llibertat</small><strong>168</strong></div>
+    <div class="analisi-valor"><small>Valor crític t</small><strong>±1,974</strong></div>
+    <div class="analisi-valor"><small>Resultat calculat</small><strong>86,41</strong></div>
   </div>
 
-  <p>El valor crític que correspon a aquestes dades és <strong>1,974</strong>. El meu resultat calculat és <strong>86,45</strong>, que és molt superior al valor crític.</p>
+  <p>El valor crític que correspon a aquestes dades és <strong>1,974</strong>. El meu resultat calculat és <strong>86,41</strong>, que és molt superior al valor crític.</p>
 
   <div class="analisi-conclusio">
     Per tant, rebutgem la hipòtesi que les dues mitjanes són iguals i concloem que hi ha una <strong>diferència estadísticament significativa</strong> entre els tomàquets ecològics i els convencionals.
@@ -395,7 +382,7 @@
 <div class="dues-cols">
   <div class="bil">
     <h4>Contrast bilateral</h4>
-    <p>Amb \(t=86{,}48\), \(|t|&gt;1{,}974\). Per tant, es rebutja \(H_0\).</p>
+    <p>Amb \(t=86{,}41\), \(|t|&gt;1{,}974\). Per tant, es rebutja \(H_0\).</p>
   </div>
   <div class="bil">
     <h4>Interpretació</h4>
@@ -414,8 +401,8 @@
 </div>
 
 <div class="box result">
-  <strong>Resum:</strong> Amb 168 graus de llibertat i \(\alpha=0{,}05\), el valor crític bilateral és 1,974.
-  Com que 86,45 és molt superior, es rebutja la hipòtesi nul·la i la diferència és estadísticament significativa.
+  <strong>Resum:</strong> Amb 168 graus de llibertat i \(\alpha=0{,}05\), el valor crític bilateral és 1,974 i l'unilateral és 1,654.
+  Com que 86,41 és molt superior a tots dos, es rebutja la hipòtesi nul·la i la diferència és estadísticament significativa.
 </div>
 
 <div class="box nota">
